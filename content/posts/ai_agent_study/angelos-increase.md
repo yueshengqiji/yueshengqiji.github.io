@@ -1,6 +1,7 @@
 ---
 title: "About angelos finsh the task cannot cyc'problem"
 date: 2026-11-15T00:00:00+08:00
+url: "/posts/ai_agents_study/angelos-increase/"
 draft: false
 description: "angelos 执行任务循环空转问题的分析与优化记录"
 ---

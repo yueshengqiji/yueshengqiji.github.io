@@ -2,8 +2,18 @@
   <article>
     {{ with .Title -}}<h1>{{- . -}}</h1>{{- end }}
     {{ with .Content -}}<div class="post-content">{{- . -}}</div>{{- end }}
+    {{ with .Sections }}
+      <ul class="posts-list posts-list-sections">
+        {{ range . }}
+          <li class="posts-list-item">
+            <a class="posts-list-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            <span class="posts-list-item-description">{{ len .RegularPages }} 篇文章</span>
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
     <ul class="posts-list">
-      {{ range where (where .Site.RegularPages "Section" "posts") "Draft" false }}
+      {{ range .RegularPages }}
         <li class="posts-list-item">
           <a class="posts-list-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
           <span class="posts-list-item-description">
